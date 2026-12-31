@@ -19,8 +19,12 @@
           "audio": "/assets/audio/demo/ep1-2-act2.mp3"
         },
         {
-          "title": "Act 3: Departure (plus credits)",
+          "title": "Act 3: Departure",
           "audio": "/assets/audio/demo/ep1-3-act3.mp3"
+        },
+        {
+          "title": "Credits",
+          "audio": "/assets/audio/demo/ep1-9-credits.mp3"
         }
       ]
     },
@@ -68,6 +72,10 @@
         },
         {
           "title": "Act 3",
+          "audio": ""
+        },
+        {
+          "title": "Credits",
           "audio": ""
         }
       ]

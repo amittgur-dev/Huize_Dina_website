@@ -393,6 +393,10 @@ const TICKS = 52;
     done.pos = 0;
     paint(done);
     showState(done, false);
+    done.el.classList.remove('is-current');
+    // Forget it as the current track, so that moving on does not store its
+    // end position as the place to resume from.
+    current = null;
     const siblings = tracks.filter((t) => t.el.parentElement === done.el.parentElement);
     const next = siblings[siblings.indexOf(done) + 1];
     if (next) start(next);
