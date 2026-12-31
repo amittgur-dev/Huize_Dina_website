@@ -1,6 +1,6 @@
 {
   "eyebrow": "Demo version",
-  "intro": "A demo version of the podcast's three episodes. Each episode opens with an introduction, moves through its acts and closes with the credits. The tracks play one after another.\n\nWe highly recommend listening with headphones to fully experience the auditory space the story takes place in.",
+  "intro": "A demo version of the podcast's three episodes. Each episode opens with an introduction and moves through its acts; the credits close the last act. The tracks play one after another.\n\nWe highly recommend listening with headphones to fully experience the auditory space the story takes place in.",
   "episodes": [
     {
       "title": "Episode 1: Alida Mathilda de Jong (Tilly)",
@@ -21,10 +21,6 @@
         {
           "title": "Act 3: Departure",
           "audio": "/assets/audio/demo/ep1-3-act3.mp3"
-        },
-        {
-          "title": "Credits",
-          "audio": "/assets/audio/demo/ep1-9-credits.mp3"
         }
       ]
     },
@@ -49,7 +45,7 @@
           "audio": "/assets/audio/demo/ep2-3-act3.mp3"
         },
         {
-          "title": "Act 4: Nowhere to be Found (plus credits)",
+          "title": "Act 4: Nowhere to be Found",
           "audio": "/assets/audio/demo/ep2-4-act4.mp3"
         }
       ]
@@ -73,10 +69,6 @@
         {
           "title": "Act 3: The Visit",
           "audio": "/assets/audio/demo/ep3-3-act3.mp3"
-        },
-        {
-          "title": "Credits",
-          "audio": "/assets/audio/demo/ep3-9-credits.mp3"
         }
       ]
     }
