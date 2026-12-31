@@ -9,6 +9,8 @@ export interface Props {
   fullscreen?: boolean;
   // For the landing page: no masthead/nav at all, per its design.
   hideMasthead?: boolean;
+  // For pages shared by link only: ask search engines not to list them.
+  noindex?: boolean;
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   active = '',
   fullscreen = false,
   hideMasthead = false,
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -26,6 +29,7 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

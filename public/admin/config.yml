@@ -171,6 +171,36 @@ collections:
                 hint: "Leave empty to show \"Coming shortly\"."
           - { label: Footer note, name: footerNote, widget: string, required: false }
 
+      - name: demo
+        label: "Demo page (full episodes, by link only: /demo)"
+        file: content/pages/demo.json
+        fields:
+          - { label: "Eyebrow (teal, at the top)", name: eyebrow, widget: string, required: false }
+          - { label: Intro, name: intro, widget: text, required: false }
+          - label: Episodes
+            name: episodes
+            widget: list
+            required: false
+            summary: "{{title}}"
+            fields:
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Numeral (I / II / III), name: numeral, widget: string, required: false }
+              - label: "Tracks (in playing order: introduction, then the acts)"
+                name: tracks
+                widget: list
+                required: false
+                summary: "{{title}}"
+                fields:
+                  - { label: Title, name: title, widget: string, required: false }
+                  - label: Audio file
+                    name: audio
+                    widget: file
+                    required: false
+                    media_folder: "/assets/audio/demo"
+                    public_folder: "/assets/audio/demo"
+                    hint: "MP3. Leave empty to show \"Coming shortly\"."
+          - { label: Footer note, name: footerNote, widget: string, required: false }
+
       - name: contact
         label: Contact page
         file: content/pages/contact.json

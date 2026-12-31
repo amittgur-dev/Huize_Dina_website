@@ -1,0 +1,462 @@
+---
+// Demo version of the podcast: the three episodes in full, each running
+// introduction -> acts (the credits close the last act). Shared by link only — it is not in the
+// menu and asks search engines not to list it. The public sample stays at
+// /listen.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import demo from '../../content/pages/demo.json';
+
+const TICKS = 52;
+---
+
+<BaseLayout title="Demo" noindex>
+  <h1 class="sr-only">Podcast — demo version</h1>
+
+  <div class="inner">
+    <div class="demo-head">
+      <div class="demo-eyebrow">{demo.eyebrow}</div>
+      <div class="demo-rule" aria-hidden="true" />
+      <div class="demo-intro">{demo.intro}</div>
+    </div>
+
+    {
+      (demo.episodes ?? []).map((ep: any) => (
+        <div class="card">
+          <div class="card-inner" data-episode={ep.title ?? ''}>
+            <div class="card-head">
+              <div class="ep-title">{ep.title}</div>
+              <div class="numeral">{ep.numeral}</div>
+            </div>
+
+            {(ep.tracks ?? []).map((track: any) => (
+              <div class:list={['act', { 'is-empty': !track.audio }]} data-audio={track.audio ?? ''}>
+                <div class="play-wrap">
+                  <div class="play-ring" />
+                  <button class="play-btn" type="button" aria-label={`Play ${track.title}`}>
+                    ▶
+                  </button>
+                </div>
+                <div class="act-body">
+                  <div class="act-top">
+                    <div class="act-title">{track.title}</div>
+                    <div class="act-note">{track.audio ? '' : 'Coming shortly'}</div>
+                  </div>
+                  <div class="ticks">
+                    {Array.from({ length: TICKS }).map((_, i) => (
+                      <div class={`tick ${i % 13 === 0 ? 'tall' : ''}`} />
+                    ))}
+                  </div>
+                  <div class="time-row">
+                    <div class="time-cur">00:00</div>
+                    <div class="time-dur">— : —</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+
+    <div class="footer-note">{demo.footerNote}</div>
+  </div>
+</BaseLayout>
+
+<style>
+  .inner {
+    position: relative;
+    z-index: 5;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 7.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.6rem;
+  }
+
+  .demo-head {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .demo-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #48c6a8;
+  }
+
+  .demo-rule {
+    width: 38px;
+    height: 1px;
+    background: rgba(72, 198, 168, 0.55);
+    margin: 1.2rem 0;
+  }
+
+  .demo-intro {
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(224, 219, 212, 0.68);
+    text-wrap: pretty;
+    white-space: pre-line;
+    max-width: 540px;
+  }
+
+  /* The track that is playing (or paused mid-way) stands out a little. */
+  .act.is-current .act-title {
+    color: #f2eee6;
+  }
+
+  .act.is-empty .act-title {
+    color: rgba(224, 219, 212, 0.5);
+  }
+
+  .act.is-empty .play-btn {
+    opacity: 0.45;
+  }
+
+  .card {
+    padding: 1px;
+    border-radius: 3px;
+    background:
+      linear-gradient(145deg, rgba(72, 198, 168, 0.84) 0%, rgba(72, 198, 168, 0) 48%),
+      linear-gradient(325deg, #09443b 0%, #1c8470 52%, #48c6a8 100%);
+  }
+
+  .card-inner {
+    background: rgba(20, 17, 25, 0.94);
+    border-radius: 2px;
+    padding: 1.6rem 1.8rem 1.7rem;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 1rem;
+  }
+
+  .ep-title {
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: rgba(224, 219, 212, 0.92);
+  }
+
+  .numeral {
+    font-size: 30px;
+    color: rgba(224, 219, 212, 0.16);
+    line-height: 1;
+  }
+
+  .act {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.3rem;
+    align-items: center;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .act:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .play-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex: none;
+  }
+
+  .play-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(72, 198, 168, 0.25);
+  }
+
+  .play-btn {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(72, 198, 168, 0.6);
+    background: rgba(72, 198, 168, 0.06);
+    color: #48c6a8;
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 3px;
+  }
+
+  .play-btn:hover {
+    background: rgba(72, 198, 168, 0.16);
+  }
+
+  .play-btn.is-playing {
+    padding-left: 0;
+    font-size: 10px;
+  }
+
+  .act-body {
+    min-width: 0;
+  }
+
+  .act-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .act-title {
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: rgba(224, 219, 212, 0.88);
+  }
+
+  .act-note {
+    font-size: 11.5px;
+    font-style: italic;
+    color: rgba(224, 219, 212, 0.35);
+    transition: color 200ms ease-out;
+  }
+
+  .act-note.flash {
+    color: rgba(72, 198, 168, 0.8);
+  }
+
+  .ticks {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 16px;
+    margin-top: 0.7rem;
+    cursor: pointer;
+  }
+
+  .tick {
+    flex: 1;
+    height: 8px;
+    background: rgba(224, 219, 212, 0.14);
+    transition: background 120ms ease-out;
+  }
+
+  .tick.tall {
+    height: 16px;
+  }
+
+  .tick.lit {
+    background: rgba(72, 198, 168, 0.75);
+  }
+
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+  }
+
+  .time-cur,
+  .time-dur {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: rgba(224, 219, 212, 0.35);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(224, 219, 212, 0.25);
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 680px) {
+    .inner {
+      padding: 6.5rem 1rem 4rem;
+    }
+    .act {
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+    }
+  }
+</style>
+
+<script>
+  function fmt(s: number): string {
+    if (!isFinite(s)) return '— : —';
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m < 10 ? '0' : ''}${m}:${sec < 10 ? '0' : ''}${sec}`;
+  }
+
+  interface Track {
+    el: HTMLElement;
+    src: string;
+    title: string;
+    episode: string;
+    btn: HTMLButtonElement;
+    ticks: HTMLElement[];
+    timeEl: HTMLElement | null;
+    durEl: HTMLElement | null;
+    pos: number; // where this track was left, in seconds
+    dur: number; // 0 until known
+  }
+
+  // One audio element plays everything. Moving on to the next track then
+  // only swaps its source, which phones allow without a new tap — starting
+  // a second, separate player on its own is often blocked there.
+  const player = new Audio();
+  player.preload = 'metadata';
+
+  const tracks: Track[] = [];
+  let current: Track | null = null;
+
+  function paint(t: Track) {
+    const frac = t.dur ? Math.min(1, t.pos / t.dur) : 0;
+    const lit = Math.round(frac * t.ticks.length);
+    t.ticks.forEach((tick, i) => tick.classList.toggle('lit', i < lit));
+    if (t.timeEl) t.timeEl.textContent = fmt(t.pos);
+  }
+
+  function showState(t: Track, playing: boolean) {
+    t.btn.textContent = playing ? '❚❚' : '▶';
+    t.btn.classList.toggle('is-playing', playing);
+    t.btn.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${t.title}`);
+  }
+
+  function start(t: Track) {
+    if (current && current !== t) {
+      current.pos = player.currentTime || current.pos;
+      showState(current, false);
+      current.el.classList.remove('is-current');
+    }
+    if (current !== t) {
+      current = t;
+      t.el.classList.add('is-current');
+      player.src = t.src;
+      const resumeAt = t.pos;
+      if (resumeAt > 0) {
+        player.addEventListener(
+          'loadedmetadata',
+          () => {
+            if (current === t) player.currentTime = resumeAt;
+          },
+          { once: true },
+        );
+      }
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: t.title,
+          album: t.episode,
+          artist: 'Huize Dina',
+        });
+      }
+    }
+    player.play().catch(() => showState(t, false));
+    showState(t, true);
+  }
+
+  player.addEventListener('loadedmetadata', () => {
+    if (!current) return;
+    current.dur = player.duration;
+    if (current.durEl) current.durEl.textContent = fmt(player.duration);
+  });
+
+  player.addEventListener('timeupdate', () => {
+    if (!current || player.seeking) return;
+    current.pos = player.currentTime;
+    paint(current);
+  });
+
+  player.addEventListener('pause', () => {
+    if (current && !player.ended) showState(current, false);
+  });
+
+  player.addEventListener('play', () => {
+    if (current) showState(current, true);
+  });
+
+  // When a track ends, carry on with the next one in the same episode, so
+  // the introduction and the acts play as one sitting.
+  player.addEventListener('ended', () => {
+    const done = current;
+    if (!done) return;
+    done.pos = 0;
+    paint(done);
+    showState(done, false);
+    const siblings = tracks.filter((t) => t.el.parentElement === done.el.parentElement);
+    const next = siblings[siblings.indexOf(done) + 1];
+    if (next) start(next);
+  });
+
+  document.querySelectorAll<HTMLElement>('.act').forEach((el) => {
+    const src = el.dataset.audio ?? '';
+    const btn = el.querySelector<HTMLButtonElement>('.play-btn');
+    const ticksWrap = el.querySelector<HTMLElement>('.ticks');
+    const noteEl = el.querySelector<HTMLElement>('.act-note');
+    if (!btn || !ticksWrap) return;
+
+    if (!src) {
+      btn.addEventListener('click', () => {
+        if (!noteEl) return;
+        noteEl.classList.add('flash');
+        setTimeout(() => noteEl.classList.remove('flash'), 900);
+      });
+      return;
+    }
+
+    const t: Track = {
+      el,
+      src,
+      title: el.querySelector('.act-title')?.textContent ?? '',
+      episode: (el.parentElement as HTMLElement | null)?.dataset.episode ?? '',
+      btn,
+      ticks: Array.from(el.querySelectorAll<HTMLElement>('.tick')),
+      timeEl: el.querySelector<HTMLElement>('.time-cur'),
+      durEl: el.querySelector<HTMLElement>('.time-dur'),
+      pos: 0,
+      dur: 0,
+    };
+    tracks.push(t);
+
+    // Read each track's length up front so the list shows it before anyone
+    // presses play; only the file's header is fetched, then the probe is
+    // dropped.
+    const probe = new Audio();
+    probe.preload = 'metadata';
+    probe.addEventListener(
+      'loadedmetadata',
+      () => {
+        t.dur = probe.duration;
+        if (t.durEl) t.durEl.textContent = fmt(probe.duration);
+        probe.removeAttribute('src');
+        probe.load();
+      },
+      { once: true },
+    );
+    probe.src = src;
+
+    btn.addEventListener('click', () => {
+      if (current === t && !player.paused) player.pause();
+      else start(t);
+    });
+
+    ticksWrap.addEventListener('click', (e) => {
+      if (!t.dur) return;
+      const r = ticksWrap.getBoundingClientRect();
+      const frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      t.pos = frac * t.dur;
+      if (current === t) player.currentTime = t.pos;
+      paint(t);
+    });
+  });
+</script>

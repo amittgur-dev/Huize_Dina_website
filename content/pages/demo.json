@@ -1,0 +1,77 @@
+{
+  "eyebrow": "Demo version",
+  "intro": "A demo version of the podcast's three episodes. Each episode opens with an introduction and moves through its acts; the credits close the last act. The tracks play one after another.\n\nWe highly recommend listening with headphones to fully experience the auditory space the story takes place in.",
+  "episodes": [
+    {
+      "title": "Episode 1: Tilly",
+      "numeral": "I",
+      "tracks": [
+        {
+          "title": "Introduction",
+          "audio": "/assets/audio/demo/ep1-0-introduction.mp3"
+        },
+        {
+          "title": "Act 1: Diagnosis",
+          "audio": "/assets/audio/demo/ep1-1-act1.mp3"
+        },
+        {
+          "title": "Act 2: Huize Dina",
+          "audio": "/assets/audio/demo/ep1-2-act2.mp3"
+        },
+        {
+          "title": "Act 3: Departure",
+          "audio": "/assets/audio/demo/ep1-3-act3.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Episode 2",
+      "numeral": "II",
+      "tracks": [
+        {
+          "title": "Welcome back",
+          "audio": "/assets/audio/demo/welcome-back.mp3"
+        },
+        {
+          "title": "Act 1",
+          "audio": "/assets/audio/demo/ep2-1-act1.mp3"
+        },
+        {
+          "title": "Act 2",
+          "audio": "/assets/audio/demo/ep2-2-act2.mp3"
+        },
+        {
+          "title": "Act 3",
+          "audio": "/assets/audio/demo/ep2-3-act3.mp3"
+        },
+        {
+          "title": "Act 4",
+          "audio": "/assets/audio/demo/ep2-4-act4.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Episode 3",
+      "numeral": "III",
+      "tracks": [
+        {
+          "title": "Welcome back",
+          "audio": "/assets/audio/demo/welcome-back.mp3"
+        },
+        {
+          "title": "Act 1",
+          "audio": "/assets/audio/demo/ep3-1-act1.mp3"
+        },
+        {
+          "title": "Act 2",
+          "audio": ""
+        },
+        {
+          "title": "Act 3",
+          "audio": ""
+        }
+      ]
+    }
+  ],
+  "footerNote": "Huize Dina · A Polyphonic Archive production"
+}
