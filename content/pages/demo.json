@@ -19,7 +19,7 @@
           "audio": "/assets/audio/demo/ep1-2-act2.mp3"
         },
         {
-          "title": "Act 3: Departure",
+          "title": "Act 3: Departure (plus credits)",
           "audio": "/assets/audio/demo/ep1-3-act3.mp3"
         }
       ]
@@ -29,7 +29,7 @@
       "numeral": "II",
       "tracks": [
         {
-          "title": "Welcome back",
+          "title": "Introduction",
           "audio": "/assets/audio/demo/welcome-back.mp3"
         },
         {
@@ -45,7 +45,7 @@
           "audio": "/assets/audio/demo/ep2-3-act3.mp3"
         },
         {
-          "title": "Act 4",
+          "title": "Act 4 (plus credits)",
           "audio": "/assets/audio/demo/ep2-4-act4.mp3"
         }
       ]
@@ -55,7 +55,7 @@
       "numeral": "III",
       "tracks": [
         {
-          "title": "Welcome back",
+          "title": "Introduction",
           "audio": "/assets/audio/demo/welcome-back.mp3"
         },
         {
