@@ -1,9 +1,9 @@
 {
   "eyebrow": "Demo version",
-  "intro": "A demo version of the podcast's three episodes. Each episode opens with an introduction and moves through its acts; the credits close the last act. The tracks play one after another.\n\nWe highly recommend listening with headphones to fully experience the auditory space the story takes place in.",
+  "intro": "A demo version of the podcast's three episodes. Each episode opens with an introduction, moves through its acts and closes with the credits. The tracks play one after another.\n\nWe highly recommend listening with headphones to fully experience the auditory space the story takes place in.",
   "episodes": [
     {
-      "title": "Episode 1: Tilly",
+      "title": "Episode 1: Alida Mathilda de Jong (Tilly)",
       "numeral": "I",
       "tracks": [
         {
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "title": "Episode 2",
+      "title": "Episode 2: The Engers Sisters (Mina and Sara)",
       "numeral": "II",
       "tracks": [
         {
@@ -37,25 +37,25 @@
           "audio": "/assets/audio/demo/welcome-back.mp3"
         },
         {
-          "title": "Act 1",
+          "title": "Act 1: File 1579C",
           "audio": "/assets/audio/demo/ep2-1-act1.mp3"
         },
         {
-          "title": "Act 2",
+          "title": "Act 2: The Split",
           "audio": "/assets/audio/demo/ep2-2-act2.mp3"
         },
         {
-          "title": "Act 3",
+          "title": "Act 3: Together Again",
           "audio": "/assets/audio/demo/ep2-3-act3.mp3"
         },
         {
-          "title": "Act 4 (plus credits)",
+          "title": "Act 4: Nowhere to be Found (plus credits)",
           "audio": "/assets/audio/demo/ep2-4-act4.mp3"
         }
       ]
     },
     {
-      "title": "Episode 3",
+      "title": "Episode 3: Henriette Swaab (Jetje, Jetti)",
       "numeral": "III",
       "tracks": [
         {
@@ -63,20 +63,20 @@
           "audio": "/assets/audio/demo/welcome-back.mp3"
         },
         {
-          "title": "Act 1",
+          "title": "Act 1: Help",
           "audio": "/assets/audio/demo/ep3-1-act1.mp3"
         },
         {
-          "title": "Act 2",
-          "audio": ""
+          "title": "Act 2: Huize Dina",
+          "audio": "/assets/audio/demo/ep3-2-act2.mp3"
         },
         {
-          "title": "Act 3",
-          "audio": ""
+          "title": "Act 3: The Visit",
+          "audio": "/assets/audio/demo/ep3-3-act3.mp3"
         },
         {
           "title": "Credits",
-          "audio": ""
+          "audio": "/assets/audio/demo/ep3-9-credits.mp3"
         }
       ]
     }
