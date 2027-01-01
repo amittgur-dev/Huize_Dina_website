@@ -129,6 +129,7 @@
       var eyebrow = get(data, 'eyebrow', '');
       var title = get(data, 'title', 'Team');
       var members = toPlain(get(data, 'members', null), []);
+      var siteCredit = get(data, 'siteCredit', '');
 
       var rows = members.map(function (m, i) {
         if (!m) return null;
@@ -157,6 +158,7 @@
         eyebrow ? h('div', { className: 'cp-eyebrow' }, eyebrow) : null,
         h('h1', { className: 'cp-title' }, title),
         h('div', { className: 'tm-list' }, rows),
+        siteCredit ? h('div', { className: 'tm-credit' }, siteCredit) : null,
       );
     },
   });
@@ -475,6 +477,7 @@
       ".tm-name { font-size:15px; letter-spacing:0.05em; color:rgba(224,219,212,0.92); }",
       ".tm-role { font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(72,198,168,0.72); margin:0.45rem 0 0.9rem; line-height:1.7; }",
       ".tm-bio { font-size:14px; line-height:1.7; color:rgba(224,219,212,0.62); white-space:pre-wrap; }",
+      ".tm-credit { padding-top:2rem; margin-top:1.6rem; border-top:1px solid rgba(255,255,255,0.08); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(224,219,212,0.5); }",
 
       // Home (mirrors src/pages/index.astro's .text-block/.image-block)
       ".hp-inner { max-width:680px; }",
