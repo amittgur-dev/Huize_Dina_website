@@ -243,7 +243,7 @@ collections:
               - { label: Role, name: role, widget: string, required: false }
               - { label: Bio, name: bio, widget: text, hint: "Wrap a word in *asterisks* for italics.", required: false }
               - { label: Photo, name: photo, widget: image, media_folder: "/assets/site", public_folder: "/assets/site", required: false }
-          - { label: "Website credit (small line under the last member)", name: siteCredit, widget: string, required: false }
+          - { label: "Website credit (small line under the last team member and at the bottom of the landing page)", name: siteCredit, widget: string, required: false }
 
   # --- Timelines -----------------------------------------------------------
   # A files (not folder) collection so each of the three timelines can have

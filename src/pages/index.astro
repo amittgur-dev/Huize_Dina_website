@@ -2,6 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { renderInline } from '../lib/markup';
 import landing from '../../content/pages/landing.json';
+import team from '../../content/team.json';
+
+// Same line as under the last member on the Team page (one admin field).
+const siteCredit = (team as any).siteCredit as string | undefined;
 ---
 
 <BaseLayout title="The Podcast" hideMasthead>
@@ -21,6 +25,14 @@ import landing from '../../content/pages/landing.json';
         <a href="/listen" class="ld-link-secondary">{landing.secondaryLinkLabel}</a>
       </div>
     </div>
+
+    {
+      siteCredit && (
+        <div class="ld-credit-row">
+          <div class="ld-credit">{siteCredit}</div>
+        </div>
+      )
+    }
   </div>
 </BaseLayout>
 
@@ -93,6 +105,29 @@ import landing from '../../content/pages/landing.json';
     align-items: center;
   }
 
+  /* Credit line. On a computer screen it sits in the page's bottom margin,
+     so it adds no height to a page that is laid out to fit the window
+     exactly; on phones and very short windows (where the page scrolls
+     anyway) it simply follows the links — see the media queries below. */
+  .ld-credit-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2vh;
+    z-index: 5;
+  }
+
+  .ld-credit {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(224, 219, 212, 0.42);
+  }
+
   .ld-link-primary {
     font-size: 15px;
     letter-spacing: 0.2em;
@@ -128,7 +163,17 @@ import landing from '../../content/pages/landing.json';
     line-height: 1.8;
   }
 
+  @media (max-width: 680px), (max-height: 560px) {
+    .ld-credit-row {
+      position: static;
+      margin-top: 2.2rem;
+    }
+  }
+
   @media (max-width: 680px) {
+    .ld-credit {
+      padding: 0 1.4rem;
+    }
     .ld-page {
       min-height: auto;
       padding: 3rem 0 3.5rem;

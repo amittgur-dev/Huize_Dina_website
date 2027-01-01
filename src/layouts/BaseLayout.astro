@@ -37,7 +37,7 @@ const {
       href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <title>{title} · Huize Dina</title>
+    <title>{title === 'Huize Dina' ? title : `${title} · Huize Dina`}</title>
   </head>
   <body>
     <div class:list={['page-root', { fullscreen }]}>
