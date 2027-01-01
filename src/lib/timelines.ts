@@ -45,6 +45,13 @@ export interface PositionedImage {
 export interface PositionedEvent {
   idx: number;
   top: number;
+  /** Date-proportional position before any spacing against neighbours.
+   *  The page script re-runs the placement from this with each card's
+   *  measured height (see layoutPanel in timelines.astro). */
+  base: number;
+  /** Calendar year of the event (an undated event carries its
+   *  predecessor's), shown by the year counter as the event passes. */
+  year: number;
   isLeft: boolean;
   date: string;
   heading: string;
@@ -141,9 +148,10 @@ export function buildTimeline(raw: RawTimeline): BuiltTimeline {
   let lBot = PAD - 120;
   let rBot = PAD - 120;
   let prevPos = PAD - SEQ_GAP;
+  const bases: number[] = serials.map((s) => PAD + (s - MIN) * SCALE);
   const tops: number[] = raw.events.map((ev, i) => {
     const isLeft = i % 2 === 1;
-    const base = PAD + (serials[i] - MIN) * SCALE;
+    const base = bases[i];
     const sideBot = isLeft ? lBot : rBot;
     const pos = Math.max(base, sideBot + SIDE_GAP, prevPos + SEQ_GAP);
     prevPos = pos;
@@ -177,6 +185,8 @@ export function buildTimeline(raw: RawTimeline): BuiltTimeline {
     return {
       idx: i,
       top: tops[i],
+      base: Math.round(bases[i] * 10) / 10,
+      year: new Date(EXCEL_EPOCH_MS + serials[i] * DAY_MS).getUTCFullYear(),
       isLeft: i % 2 === 1,
       date: toLabel(ev, rawSerials[i]),
       heading: ev.heading,
