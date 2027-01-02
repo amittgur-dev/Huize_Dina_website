@@ -96,8 +96,7 @@ const { title, eyebrow, compact = false, hideTitle = false } = Astro.props;
       color: var(--pt-color);
     }
     /* On phones the menu line is folded into a button, so a title hidden
-       because "the menu already says it" has to be shown after all — and
-       the eyebrow goes back to being the small line beneath it. */
+       because "the menu already says it" has to be shown after all. */
     .hero-title.sr-only {
       position: static;
       width: auto;
@@ -107,13 +106,11 @@ const { title, eyebrow, compact = false, hideTitle = false } = Astro.props;
       clip: auto;
       white-space: normal;
     }
-    .hero-eyebrow,
-    .title-hidden .hero-eyebrow {
-      font-size: 11px;
-      line-height: 1.7;
-      letter-spacing: 0.2em;
-      color: rgba(224, 219, 212, 0.45);
-      margin-top: 0.7rem;
+    /* ...and with the title showing, the eyebrow is not needed: every
+       page opens with the title and its line only. (On Team and Contact
+       the page's own text says the same thing right below.) */
+    .hero-eyebrow {
+      display: none;
     }
   }
 </style>
