@@ -1040,10 +1040,20 @@ const mkmConns = (id: string) =>
       text-wrap: pretty;
     }
 
+    /* Theme pages: a thin line in the theme's own colour under the title. */
     .mkm-rule {
       height: 1px;
       opacity: 0.5;
-      margin: var(--pt-rule-above) 0 var(--pt-rule-below);
+      margin: 1.1rem 0 1.3rem;
+    }
+
+    /* The opening page is a page title like any other: no line, same gap. */
+    #mkm-root .mkm-rule {
+      display: none;
+    }
+
+    #mkm-root .mkm-title {
+      margin-bottom: var(--pt-gap);
     }
 
     .mkm-text {

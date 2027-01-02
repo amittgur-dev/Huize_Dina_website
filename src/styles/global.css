@@ -21,18 +21,17 @@ html.hd-menu-open body {
   overflow: hidden;
 }
 
-/* Phone page title (<= 680px): one look on every page — bold, left, with a
-   thin teal line beneath. Used by Hero.astro, by .phone-title on the pages
-   without a Hero, and by the Making Of phone view (its .mkm-title /
-   .mkm-rule use the same figures). */
+/* Phone page title (<= 680px): one look on every page — bold, left, no
+   line beneath. Used by Hero.astro, by .phone-title on the pages without
+   a Hero, and by the Making Of phone view (its .mkm-title uses the same
+   figures). */
 :root {
   --pt-size: 1.45rem;
   --pt-line-height: 1.25;
   --pt-spacing: -0.01em;
   --pt-color: #f2eee6;
-  --pt-rule: rgba(72, 198, 168, 0.5);
-  --pt-rule-above: 1.1rem;
-  --pt-rule-below: 1.3rem;
+  /* space between the title and the page's first content */
+  --pt-gap: 1.6rem;
 }
 
 /* On pages without a Hero the title exists for phones only: the menu line
@@ -47,9 +46,8 @@ html.hd-menu-open body {
     display: block;
     position: relative;
     z-index: 5;
-    margin: 0 1rem var(--pt-rule-below);
-    padding: var(--phone-top) 0 var(--pt-rule-above);
-    border-bottom: 1px solid var(--pt-rule);
+    margin: 0 1rem var(--pt-gap);
+    padding: var(--phone-top) 0 0;
     text-align: left;
     font-size: var(--pt-size);
     font-weight: 700;

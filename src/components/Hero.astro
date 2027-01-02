@@ -77,15 +77,15 @@ const { title, eyebrow, compact = false, hideTitle = false } = Astro.props;
     margin-top: 0;
   }
 
-  /* Phones: the shared page-title look (global.css) — bold, left, thin
-     teal line beneath — instead of the centred desktop band. */
+  /* Phones: the shared page-title look (global.css) — bold, left, no line
+     beneath — instead of the centred desktop band. */
   @media (max-width: 680px) {
     .hero,
     .hero.compact {
       text-align: left;
-      margin: 0 1rem var(--pt-rule-below);
-      padding: var(--phone-top) 0 var(--pt-rule-above);
-      border-bottom-color: var(--pt-rule);
+      margin: 0 1rem var(--pt-gap);
+      padding: var(--phone-top) 0 0;
+      border-bottom: none;
     }
     .hero-title,
     .hero.compact .hero-title {
