@@ -58,6 +58,7 @@ const imgStyle = (image: { src: string; variant: string; focus: string; zoom: nu
 <BaseLayout title="Timelines of the girls’ lives" active="timelines" description="Three life stories from the Huize Dina archive, told episode by episode.">
 
   <section class="pa-hero">
+    <div class="phone-label" aria-hidden="true">Timelines of the girls’ lives</div>
     <div class="pa-intro">{timelinesIntro.intro}</div>
 
     <div class="pa-hero-title" id="hero-title">{timelines[0].title}</div>
@@ -552,6 +553,15 @@ const imgStyle = (image: { src: string; variant: string; focus: string; zoom: nu
     font-size: 11px;
     letter-spacing: 0.24em;
     color: rgba(72, 198, 168, 0.4);
+  }
+
+  /* Phones: the common distance below the one-line header (global.css).
+     !important because the 900px block below also sets this padding and
+     comes later in the file. */
+  @media (max-width: 680px) {
+    .pa-hero {
+      padding-top: var(--phone-top) !important;
+    }
   }
 
   /* 900px, not the more typical ~680px: below this, the desktop two-column

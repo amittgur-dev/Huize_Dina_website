@@ -1008,8 +1008,9 @@ const mkmConns = (id: string) =>
       z-index: 5;
       max-width: 560px;
       margin: 0 auto;
-      /* the fixed masthead wraps to three lines at phone width */
-      padding: 10rem 1.1rem 3.5rem;
+      /* same distance below the one-line phone header as every other
+         page (global.css) */
+      padding: var(--phone-top) 1.1rem 3.5rem;
     }
 
     .mkm-eyebrow {

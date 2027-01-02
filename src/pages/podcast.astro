@@ -9,6 +9,7 @@ const TICKS = 52;
   <h1 class="sr-only">{podcast.title}</h1>
 
   <div class="inner">
+    <div class="phone-label" aria-hidden="true">{podcast.title}</div>
     {
       podcast.episodes.map((ep: any) => (
         <div class="card">
@@ -230,7 +231,11 @@ const TICKS = 52;
 
   @media (max-width: 680px) {
     .inner {
-      padding: 6.5rem 1rem 4rem;
+      padding: var(--phone-top) 1rem 4rem;
+    }
+    /* .inner already spaces its children apart */
+    .phone-label {
+      margin-bottom: 0;
     }
     .act {
       grid-template-columns: auto 1fr;

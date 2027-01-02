@@ -78,12 +78,34 @@ const { title, eyebrow, compact = false, hideTitle = false } = Astro.props;
   }
 
   @media (max-width: 680px) {
-    .hero {
-      padding-top: 8rem;
-      padding-bottom: 2rem;
+    .hero,
+    .hero.compact {
+      padding-top: var(--phone-top);
+      padding-bottom: 2.1rem;
+      margin-bottom: 2.2rem;
     }
-    .hero-title {
+    .hero-title,
+    .hero.compact .hero-title {
       font-size: 1.6rem;
+    }
+    /* On phones the menu line is folded into a button, so a title hidden
+       because "the menu already says it" has to be shown after all — and
+       the eyebrow goes back to being the small line beneath it. */
+    .hero-title.sr-only {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+    }
+    .title-hidden .hero-eyebrow {
+      font-size: 11.5px;
+      line-height: 1.7;
+      letter-spacing: 0.24em;
+      color: rgba(224, 219, 212, 0.42);
+      margin-top: 0.8rem;
     }
   }
 </style>

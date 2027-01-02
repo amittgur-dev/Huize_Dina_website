@@ -8,6 +8,36 @@
   --date-blue: rgba(58, 168, 190, 0.8);
   --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
   --font-jet: 'JetBrains Mono', 'Courier Prime', 'Courier New', Courier, monospace;
+  /* Phone layout (<= 680px): the header is a single fixed-height line
+     (site name + menu button, see Masthead.astro), and every page starts
+     the same distance below it. */
+  --hd-phone-h: 56px;
+  --phone-top: calc(var(--hd-phone-h) + 2.6rem);
+}
+
+/* While the phone menu is open the page behind must not scroll. */
+html.hd-menu-open,
+html.hd-menu-open body {
+  overflow: hidden;
+}
+
+/* Page name shown on phones only, on pages without a visible heading: the
+   menu line that used to show where you are is folded into a button there. */
+.phone-label {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .phone-label {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(72, 198, 168, 0.8);
+    margin: 0 0 1.5rem;
+  }
 }
 
 * {

@@ -10,6 +10,7 @@ const TICKS = 52;
 
   <div class="inner">
     <div class="launch-head">
+      <div class="phone-label" aria-hidden="true">The Podcast</div>
       <div class="launch-line">{listen.launchLine}</div>
       <div class="launch-rule" aria-hidden="true" />
       <div class="launch-intro">{listen.intro}</div>
@@ -260,10 +261,12 @@ const TICKS = 52;
   }
 
   @media (max-width: 680px) {
-    /* the masthead nav wraps to three lines at phone width, so the page
-       needs more headroom than the desktop 7.5rem */
     .inner {
-      padding: 10rem 1rem 4rem;
+      padding: var(--phone-top) 1rem 4rem;
+    }
+    /* The page label sits directly on the small rule, like an eyebrow. */
+    .phone-label {
+      margin-bottom: 0;
     }
     .act {
       gap: 1rem;
