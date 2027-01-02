@@ -8,8 +8,9 @@ const TICKS = 52;
 <BaseLayout title="The Podcast" active="podcast">
   <h1 class="sr-only">{podcast.title}</h1>
 
+  <div class="phone-title" aria-hidden="true">{podcast.title}</div>
+
   <div class="inner">
-    <div class="phone-label" aria-hidden="true">{podcast.title}</div>
     {
       podcast.episodes.map((ep: any) => (
         <div class="card">
@@ -230,12 +231,9 @@ const TICKS = 52;
   }
 
   @media (max-width: 680px) {
+    /* the phone title band above already clears the header */
     .inner {
-      padding: var(--phone-top) 1rem 4rem;
-    }
-    /* .inner already spaces its children apart */
-    .phone-label {
-      margin-bottom: 0;
+      padding: 0 1rem 4rem;
     }
     .act {
       grid-template-columns: auto 1fr;

@@ -77,16 +77,23 @@ const { title, eyebrow, compact = false, hideTitle = false } = Astro.props;
     margin-top: 0;
   }
 
+  /* Phones: the shared page-title look (global.css) — bold, left, thin
+     teal line beneath — instead of the centred desktop band. */
   @media (max-width: 680px) {
     .hero,
     .hero.compact {
-      padding-top: var(--phone-top);
-      padding-bottom: 2.1rem;
-      margin-bottom: 2.2rem;
+      text-align: left;
+      margin: 0 1rem var(--pt-rule-below);
+      padding: var(--phone-top) 0 var(--pt-rule-above);
+      border-bottom-color: var(--pt-rule);
     }
     .hero-title,
     .hero.compact .hero-title {
-      font-size: 1.6rem;
+      font-size: var(--pt-size);
+      font-weight: 700;
+      line-height: var(--pt-line-height);
+      letter-spacing: var(--pt-spacing);
+      color: var(--pt-color);
     }
     /* On phones the menu line is folded into a button, so a title hidden
        because "the menu already says it" has to be shown after all — and
@@ -100,12 +107,13 @@ const { title, eyebrow, compact = false, hideTitle = false } = Astro.props;
       clip: auto;
       white-space: normal;
     }
+    .hero-eyebrow,
     .title-hidden .hero-eyebrow {
-      font-size: 11.5px;
+      font-size: 11px;
       line-height: 1.7;
-      letter-spacing: 0.24em;
-      color: rgba(224, 219, 212, 0.42);
-      margin-top: 0.8rem;
+      letter-spacing: 0.2em;
+      color: rgba(224, 219, 212, 0.45);
+      margin-top: 0.7rem;
     }
   }
 </style>

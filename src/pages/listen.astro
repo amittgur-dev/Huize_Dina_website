@@ -8,9 +8,10 @@ const TICKS = 52;
 <BaseLayout title="The Podcast" active="podcast">
   <h1 class="sr-only">Listen — {listen.sampleTitle}</h1>
 
+  <div class="phone-title" aria-hidden="true">The Podcast</div>
+
   <div class="inner">
     <div class="launch-head">
-      <div class="phone-label" aria-hidden="true">The Podcast</div>
       <div class="launch-line">{listen.launchLine}</div>
       <div class="launch-rule" aria-hidden="true" />
       <div class="launch-intro">{listen.intro}</div>
@@ -261,12 +262,13 @@ const TICKS = 52;
   }
 
   @media (max-width: 680px) {
+    /* the phone title band above already clears the header */
     .inner {
-      padding: var(--phone-top) 1rem 4rem;
+      padding: 0 1rem 4rem;
     }
-    /* The page label sits directly on the small rule, like an eyebrow. */
-    .phone-label {
-      margin-bottom: 0;
+    .launch-line,
+    .launch-rule {
+      display: none;
     }
     .act {
       gap: 1rem;

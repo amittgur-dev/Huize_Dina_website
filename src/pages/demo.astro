@@ -12,6 +12,8 @@ const TICKS = 52;
 <BaseLayout title="Demo" noindex>
   <h1 class="sr-only">Podcast — demo version</h1>
 
+  <div class="phone-title" aria-hidden="true">{demo.eyebrow}</div>
+
   <div class="inner">
     <div class="demo-head">
       <div class="demo-eyebrow">{demo.eyebrow}</div>
@@ -280,8 +282,14 @@ const TICKS = 52;
   }
 
   @media (max-width: 680px) {
+    /* the phone title band above already clears the header, and says
+       what the small label says */
     .inner {
-      padding: var(--phone-top) 1rem 4rem;
+      padding: 0 1rem 4rem;
+    }
+    .demo-eyebrow,
+    .demo-rule {
+      display: none;
     }
     .act {
       grid-template-columns: auto 1fr;

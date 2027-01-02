@@ -21,22 +21,42 @@ html.hd-menu-open body {
   overflow: hidden;
 }
 
-/* Page name shown on phones only, on pages without a visible heading: the
-   menu line that used to show where you are is folded into a button there. */
-.phone-label {
+/* Phone page title (<= 680px): one look on every page — bold, left, with a
+   thin teal line beneath. Used by Hero.astro, by .phone-title on the pages
+   without a Hero, and by the Making Of phone view (its .mkm-title /
+   .mkm-rule use the same figures). */
+:root {
+  --pt-size: 1.45rem;
+  --pt-line-height: 1.25;
+  --pt-spacing: -0.01em;
+  --pt-color: #f2eee6;
+  --pt-rule: rgba(72, 198, 168, 0.5);
+  --pt-rule-above: 1.1rem;
+  --pt-rule-below: 1.3rem;
+}
+
+/* On pages without a Hero the title exists for phones only: the menu line
+   that shows where you are is folded into a button there. Goes before the
+   page's padded container. */
+.phone-title {
   display: none;
 }
 
 @media (max-width: 680px) {
-  .phone-label {
+  .phone-title {
     display: block;
-    text-align: center;
-    font-size: 12px;
-    line-height: 1.7;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: rgba(72, 198, 168, 0.8);
-    margin: 0 0 1.5rem;
+    position: relative;
+    z-index: 5;
+    margin: 0 1rem var(--pt-rule-below);
+    padding: var(--phone-top) 0 var(--pt-rule-above);
+    border-bottom: 1px solid var(--pt-rule);
+    text-align: left;
+    font-size: var(--pt-size);
+    font-weight: 700;
+    line-height: var(--pt-line-height);
+    letter-spacing: var(--pt-spacing);
+    color: var(--pt-color);
+    text-wrap: pretty;
   }
 }
 

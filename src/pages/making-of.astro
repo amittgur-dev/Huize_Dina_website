@@ -153,9 +153,7 @@ const mkmConns = (id: string) =>
     {
       themeMap.nodes.map((n) => (
         <article class="mkm-node" id={`mkm-${n.id}`} hidden>
-          {n.level === -1 ? (
-            <div class="mkm-eyebrow">Polyphonic Archive · the making-of</div>
-          ) : (
+          {n.level !== -1 && (
             <nav class="mkm-crumbs" aria-label="You are here">
               {mkmCrumbs(n).map((a) => (
                 <a href={`#${a.id}`}>{a.level === -1 ? 'The making of' : a.label}</a>
@@ -1010,15 +1008,7 @@ const mkmConns = (id: string) =>
       margin: 0 auto;
       /* same distance below the one-line phone header as every other
          page (global.css) */
-      padding: var(--phone-top) 1.1rem 3.5rem;
-    }
-
-    .mkm-eyebrow {
-      font-size: 10.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(224, 219, 212, 0.45);
-      margin-bottom: 0.9rem;
+      padding: var(--phone-top) 1rem 3.5rem;
     }
 
     .mkm-crumbs {
@@ -1039,20 +1029,21 @@ const mkmConns = (id: string) =>
       color: rgba(224, 219, 212, 0.25);
     }
 
+    /* Same figures as the page title on every other page (global.css). */
     .mkm-title {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: var(--pt-size);
       font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-      color: #f2eee6;
+      line-height: var(--pt-line-height);
+      letter-spacing: var(--pt-spacing);
+      color: var(--pt-color);
       text-wrap: pretty;
     }
 
     .mkm-rule {
       height: 1px;
       opacity: 0.5;
-      margin: 1.1rem 0 1.3rem;
+      margin: var(--pt-rule-above) 0 var(--pt-rule-below);
     }
 
     .mkm-text {
